@@ -44,6 +44,16 @@ def get_ai_response(history):
         print(f"API error: {e}")
         return None
 
+def build_request_history(conversation_summary, chat_history):
+    request_history=[]
+    request_history.append({
+        "role": "system",
+        "content": conversation_summary
+        })
+    request_history.extend(chat_history)
+    
+    return request_history
+
 
 # ==========================================
 # CONVERSATION SUMMARIZATION
@@ -168,24 +178,8 @@ def main():
         # ==========================================
         # BUILD REQUEST HISTORY
         # ==========================================
-
-        request_history = []
-
-        # System message contains summarized memory
-        system_prompt = (
-            "You are a helpful AI assistant.\n"
-            "Use the following conversation summary as context "
-            "when answering the user.\n\n"
-            f"Conversation summary:\n{conversation_summary}"
-        )
-
-        request_history.append({
-            "role": "system",
-            "content": system_prompt
-        })
-
-        # Add recent original messages
-        request_history.extend(chat_history)
+        
+        request_history = build_request_history(conversation_summary, chat_history)
 
         # ==========================================
         # GET AI RESPONSE
